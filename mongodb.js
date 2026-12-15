@@ -1,6 +1,7 @@
 const MongoClient = require('mongodb').MongoClient;
 const assert = require('assert');
-const uri = "mongodb+srv://shurik409:Shurikthisisi1_@fvmcluster-giofi.azure.mongodb.net/test?retryWrites=true&w=majority";
+const uri = process.env.MONGODB_URI;
+if (!uri) throw new Error('MONGODB_URI is required');
 const crypto = require('crypto');
 
 
